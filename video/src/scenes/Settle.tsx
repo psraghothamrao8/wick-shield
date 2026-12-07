@@ -1,5 +1,16 @@
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { C, clamp, grotesk, mono, snap } from "../theme";
+import { isNewTake, wordAt } from "../ui/Captions";
+
+const LEAD = 0.3; // the voice starts this many seconds into the scene
+// Frame where a word is spoken in the s4 voice line, or a fallback if Whisper missed it.
+const at = (words: string[], fallback: number, shift = 0, last = false) => {
+  const t = wordAt("s4", words, last);
+  return t === null ? fallback : Math.round((LEAD + t + shift) * 30);
+};
+const T_CHECKS = [at(["verified"], 245), at(["inside", "fresh"], 282), at(["tight", "precise"], 316)];
+const T_PRICE = at(["barrier", "barriermath", "cover"], 360, -0.5, true);
+
 
 const NODES = [
   { t: "Pyth shows the hit", s: "SOL/USD, on-chain", c: C.pyth },
@@ -51,8 +62,8 @@ export const Settle: React.FC = () => {
       })}
       <div style={{ position: "absolute", top: 560, left: 220, display: "grid", gap: 22 }}>
         {checks.map((c, i) => {
-          const at = [245, 282, 316][i];
-          const on = interpolate(frame, [at, at + 10], [0, 1], clamp);
+          const t0 = T_CHECKS[i];
+          const on = interpolate(frame, [t0, t0 + 10], [0, 1], clamp);
           return (
             <div key={c} style={{ display: "flex", alignItems: "center", gap: 18, opacity: on }}>
               <Check on={on} />
@@ -62,10 +73,10 @@ export const Settle: React.FC = () => {
         })}
       </div>
       <div style={{ position: "absolute", top: 560, right: 220, textAlign: "right",
-        opacity: interpolate(frame, [360, 372], [0, 1], clamp), translate: interpolate(frame, [360, 371], ["0px 20px", "0px 0px"], { ...clamp, easing: snap }) }}>
-        <div style={{ fontFamily: grotesk, fontSize: 30, color: C.ink2, marginBottom: 12, maxWidth: 700, marginLeft: "auto", lineHeight: 1.3 }}>fair price of cover, from the odds of a touch</div>
+        opacity: interpolate(frame, [T_PRICE, T_PRICE + 12], [0, 1], clamp), translate: interpolate(frame, [T_PRICE, T_PRICE + 11], ["0px 20px", "0px 0px"], { ...clamp, easing: snap }) }}>
+        <div style={{ fontFamily: grotesk, fontSize: 30, color: C.ink2, marginBottom: 12, maxWidth: 700, marginLeft: "auto", lineHeight: 1.3 }}>{isNewTake("s4") ? "a live market on PREDICT’s pm‑AMM, priced at the odds of a touch" : "fair price of cover, from the odds of a touch"}</div>
         <div style={{ fontFamily: mono, fontSize: 54, color: C.ink }}>P = 2·Φ( ln(K/S) / σ√τ )</div>
-        <div style={{ fontFamily: mono, fontSize: 40, color: C.shield, marginTop: 14, opacity: interpolate(frame, [400, 408], [0, 1], clamp) }}>
+        <div style={{ fontFamily: mono, fontSize: 40, color: C.shield, marginTop: 14, opacity: interpolate(frame, [T_PRICE + 40, T_PRICE + 48], [0, 1], clamp) }}>
           4.7% → $0.99 for $20 of cover
         </div>
       </div>

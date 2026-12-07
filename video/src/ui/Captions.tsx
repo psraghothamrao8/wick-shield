@@ -20,9 +20,32 @@ const SCRIPT: Record<string, string> = {
 type Cap = { duration: number; words: { w: string; s: number; e: number }[] };
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 
+// Plainer re-recordings of three lines. Each one is used only once its new take is in captions.json
+// (detected by a word only the new take contains), so captions always match the audio.
+const SCRIPT_NEXT: Record<string, { marker: string; text: string }> = {
+  s3b: { marker: "trigger", text: "Now we watch Pyth's live price. | For this demo, we set the trigger | just under the live price, | so a real move hits it on camera. | There. The hit is locked on-chain." },
+  s3c: { marker: "wait", text: "You don't wait for the week to end. | Our vault buys your cover | at 99 cents on the dollar, right now. | Your $20 lands seconds after the wick." },
+  s4: { marker: "decides", text: "No one decides who gets paid, not even us. | Our program owns every market. | A hit only counts if Pyth's price is verified, | fresh, and precise, | so a bad price can't trigger a payout. | And every cover is a real market | on PREDICT's pm-AMM." },
+};
+export const isNewTake = (id: string) => {
+  const next = SCRIPT_NEXT[id];
+  const cap = (captions as Record<string, Cap>)[id];
+  return !!next && !!cap && cap.words.some((w) => norm(w.w) === next.marker);
+};
+const scriptFor = (id: string) => (isNewTake(id) ? SCRIPT_NEXT[id].text : SCRIPT[id]);
+
+/** Seconds into a voice line where one of these words is first (or last) spoken. */
+export function wordAt(id: string, words: string[], last = false): number | null {
+  const cap = (captions as Record<string, Cap>)[id];
+  if (!cap) return null;
+  const hits = cap.words.filter((w) => words.includes(norm(w.w)));
+  const h = last ? hits.at(-1) : hits[0];
+  return h ? h.s : null;
+}
+
 function phrases(id: string) {
   const cap = (captions as Record<string, Cap>)[id];
-  const parts = SCRIPT[id].split("|").map((p) => p.trim());
+  const parts = scriptFor(id).split("|").map((p) => p.trim());
   if (!cap || cap.words.length === 0) return [];
   // character timeline of what Whisper heard
   const chars: number[] = [];
