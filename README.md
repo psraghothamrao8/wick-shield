@@ -2,30 +2,33 @@
 
 **Keep the perp. Insure the wick.**
 
-Wick Shield lets a perp trader buy cover on their own liquidation price. If SOL touches that price before the cover expires, they get their margin back within the minute, even if the price recovers right after.
+You opened a leveraged SOL trade and you were right: the price went up. But for four seconds along the way, it dipped to your liquidation price and bounced straight back. Your trade was closed, and your margin was gone.
 
-**How, in one line:** every cover is a one-touch market on PREDICT's pm-AMM that our program creates and owns through a PDA, so nobody resolves it by hand; anyone can latch a touch from Pyth's on-chain SOL/USD price; a latched cover sells back to the protocol vault at 99¢ straight away instead of waiting for expiry.
+That dip is called a wick. **Wick Shield is insurance for it.** Pay about a dollar for a week of cover, and if SOL touches your liquidation price, even for a second, you get your margin back right away, even if the price rebounds seconds later. You don't move your trade or your funds to use it.
 
-- Launch video (1:37): [psraghothamrao8.github.io/wick-shield/video](https://psraghothamrao8.github.io/wick-shield/video/)
-- Live app on Solana devnet: [https://psraghothamrao8.github.io/wick-shield/](https://psraghothamrao8.github.io/wick-shield/). It opens with a throwaway browser wallet; one click sets it up with test USDC.
-- Slides: [https://psraghothamrao8.github.io/wick-shield/deck/](https://psraghothamrao8.github.io/wick-shield/deck/) (also as a [PDF](deck/wick-shield-deck.pdf))
-- Program: [`FCrFPcFxRKqMrryVQwu8xyqTsXq5mzis9xEtPEcBhkz2`](https://explorer.solana.com/address/FCrFPcFxRKqMrryVQwu8xyqTsXq5mzis9xEtPEcBhkz2?cluster=devnet) (devnet)
+**Try it in 30 seconds, no wallet needed:** [the live app on Solana devnet](https://psraghothamrao8.github.io/wick-shield/). One click sets up a test wallet with test USDC.
 
-Built for the Solana Perps and Prediction Markets hackathon, December 2026.
+- [Watch the 97-second video](https://psraghothamrao8.github.io/wick-shield/video/)
+- [Flip through the slides](https://psraghothamrao8.github.io/wick-shield/deck/) (or the [PDF](deck/wick-shield-deck.pdf))
+- The program on devnet: [`FCrFPcFxRKqMrryVQwu8xyqTsXq5mzis9xEtPEcBhkz2`](https://explorer.solana.com/address/FCrFPcFxRKqMrryVQwu8xyqTsXq5mzis9xEtPEcBhkz2?cluster=devnet)
 
-The demo in the video is one unedited devnet session. You can check every step on the explorer: [cover bought](https://explorer.solana.com/tx/cHUHA4uBRzg2e7WTpRVEi7AUnrK2F4SGB7sHH7ZmyN7wfuEB9NY3dGSNvGvBPyLR8MdPTKSrQtH1YQtdGGZNWoW?cluster=devnet), [touch latched](https://explorer.solana.com/tx/4skTNrvXbmDj34tsrat2y1YaAmA6iBijXFArE8Tj7yTFkFveNJvaMzFVVaFkrxTyaZJh8NHrvrMknKpW1XSwzsCL?cluster=devnet), [refund paid](https://explorer.solana.com/tx/2k8smPLwBWApJQLvFWpqEBobeAqE4TN3svBGxc7xGTYZs7ZhB6r2w49gbkx5PhjwPEWFnwPCrjVskvRhhTXuYNff?cluster=devnet).
+**Why you can trust the payout.** The price comes from Pyth, the price feed most of Solana already uses. Anyone can report a hit, and our program checks it against Pyth before accepting it. Our program, not a person, owns every market, so nobody decides who gets paid. Not even us. And you don't wait for the week to end: the moment a hit is recorded, the vault buys your cover at 99¢ on the dollar. (The app buys a bit over $20 of cover, so 99¢ on the dollar still returns your full $20. That's why the demo paid back $20.32.)
+
+**Proof it works.** The demo in the video is one unedited devnet session: [cover bought](https://explorer.solana.com/tx/cHUHA4uBRzg2e7WTpRVEi7AUnrK2F4SGB7sHH7ZmyN7wfuEB9NY3dGSNvGvBPyLR8MdPTKSrQtH1YQtdGGZNWoW?cluster=devnet), [price hit recorded](https://explorer.solana.com/tx/4skTNrvXbmDj34tsrat2y1YaAmA6iBijXFArE8Tj7yTFkFveNJvaMzFVVaFkrxTyaZJh8NHrvrMknKpW1XSwzsCL?cluster=devnet), [$20.32 paid back](https://explorer.solana.com/tx/2k8smPLwBWApJQLvFWpqEBobeAqE4TN3svBGxc7xGTYZs7ZhB6r2w49gbkx5PhjwPEWFnwPCrjVskvRhhTXuYNff?cluster=devnet). Every other transaction is in the [receipts table](#devnet-receipts).
+
+Built during the Solana Perps and Prediction Markets hackathon, December 2026.
 
 ---
 
-## Why this exists
+## Why not just use a stop-loss?
 
-If you've traded perps for a while, you've had this happen: you were right about direction, and a four-second wick took your margin anyway.
+The usual answer to wicks is a stop-loss. But a stop just above your liquidation price doesn't save you; it just picks the price you lose at. On a 5x SOL long with $20 of margin, a stop at $51.55 still locks in about $16.70 of loss.
 
-The usual answer is a stop-loss. But a stop just above your liquidation price doesn't save you; it just picks the price you lose at. On a 5x SOL long with $20 of margin, a stop at $51.55 still locks in about $16.70 of loss.
+Wick Shield takes a different route. You keep your perp where it is and insure one level: your liquidation price. At fair value, a week of cover on that position is about a dollar (70% vol, from the stress test below). On devnet, the weekly cover at a $50.38 strike quoted between $0.23 and $0.76 for $20 of refund while we tested, because the pool sits at pm-AMM's 1% price floor and adds its 2% fee. The quote moves with spot and with how far the strike is.
 
-Wick Shield takes a different route. You keep your perp where it is and insure one level: your liquidation price. At fair value, a week of cover on that position is about a dollar (70% vol, from the stress test below). On devnet, the weekly cover at a $50.38 strike quoted between $0.23 and $0.61 for $20 of refund while we tested, because the pool sits at pm-AMM's 1% price floor and adds its 2% fee. The quote moves with spot and with how far the strike is.
+Why not just use less leverage? That ties up more money for the whole trade, and it only moves the line; it doesn't pay you when the line is hit. Cover costs about a dollar and only matters on the bad day, which suits traders running high leverage into CPI or FOMC weeks.
 
-## What happens on-chain
+## How it works under the hood
 
 Each cover is a one-touch market on [PREDICT's pm-AMM](https://predict-pm-amm.dev): YES pays 1 USDC if SOL touches the strike before expiry.
 
@@ -35,6 +38,14 @@ Each cover is a one-touch market on [PREDICT's pm-AMM](https://predict-pm-amm.de
 4. **Settlement is mechanical.** After expiry `resolve` sets YES if a touch was latched. Otherwise it needs a Pyth update published *after* expiry before it can set NO, so nobody can front-run the last second.
 
 Cover is priced with the reflection-principle barrier formula, `P(touch) = 2·Φ(ln(K/S) / (σ√τ))`, and seeded into pm-AMM at that price.
+
+## Why PREDICT's pm-AMM
+
+Each cover is a yes/no market on PREDICT's pm-AMM: "Will SOL touch $51 before Friday?"
+
+- **A few standard levels each week** (for example 5%, 10% and 15% below the price), each its own yes/no market. An order book would sit empty. An AMM always has a price, from a single seed.
+- **pm-AMM is built for markets that end on a date.** A regular constant-product pool gets drained near the deadline, when yes/no shares snap to $0 or $1. pm-AMM scales its liquidity down as the deadline nears (`L = L₀·√(T−t)`), so that wipeout becomes a small, predictable cost.
+- **The market creator earns half the trading fee,** and our program is the creator of every cover. That's the start of a business model.
 
 ## Devnet receipts
 
@@ -54,7 +65,7 @@ Every step below is a real devnet transaction.
 
 `analysis/verify_finalists.py` re-implements the pm-AMM curve from the Paradigm paper (invariant residual 3e-14) with PREDICT's fee rules, and checks the economics against live SOL.
 
-- A close-settled binary would miss about 45% of liquidations, because most wicks recover before the close (P(touch) 4.7% vs P(close below) 2.6% for a −17.5% strike over a week at 70% vol). That's why cover latches on the touch.
+- A binary that settles on the weekly close would miss about 45% of liquidations, because about 45% of touches end the week back above the level (P(touch) 4.7% vs P(close below) 2.6% for a −17.5% strike over a week at 70% vol). That's why cover pays on the touch.
 - Insuring $20 of 5x margin for a week costs about $0.98 at 70% vol. A liquidation-free leverage ladder built from the same markets costs $4.59.
 - pm-AMM LPs keep roughly half their seed in expectation (0.49× over 300 simulated paths), which matches PREDICT's own docs. So the NO side is seeded by the protocol vault, not pitched as free yield. Fair value is the floor: a mainnet price would add an underwriting spread on top to cover that decay and pay for the vault.
 

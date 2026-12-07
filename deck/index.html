@@ -52,85 +52,100 @@ td a { color: var(--ink2); }
 
 <section class="slide">
   <h1>Keep the perp.<br /><span class="s">Insure</span> the <span class="w">wick</span>.</h1>
-  <p>Cover on your own liquidation price, settled on Solana by a PREDICT pm-AMM market and Pyth's on-chain price.</p>
-  <div class="foot">Solana Perps and Prediction Markets hackathon, December 2026. Live on devnet.</div>
+  <p>If a quick price spike hits your liquidation price, Wick Shield pays your margin back right away, even if the price rebounds seconds later.</p>
+  <div class="foot">Solana Perps and Prediction Markets hackathon, December 2026. Live on Solana devnet.</div>
 </section>
 
 <section class="slide">
-  <h2>Right direction, <span class="w">wrong four seconds</span>.</h2>
-  <p>A perp doesn't need you to be wrong to take your margin. One wick through the liquidation price is enough, and the price is often back before you've seen it.</p>
-  <p style="margin-top:28px">In a week of 70% volatility, SOL touches a −17.5% level about <span class="mono s">4.7%</span> of the time, but only closes the week below it <span class="mono">2.6%</span> of the time. Almost half of those liquidations are wicks.</p>
+  <h2>You were right. <span class="w">You still lost.</span></h2>
+  <p>Your 5x long on SOL is working. Then, for four seconds, the price dips to your liquidation price and bounces straight back. Your trade is closed, and your $20 is gone.</p>
+  <p style="margin-top:28px">That spike is a wick. In a volatile week, SOL touches a level 17.5% down about <span class="mono s">4.7%</span> of the time, but ends the week below it only <span class="mono">2.6%</span> of the time. So almost half the hits bounce back, and cover that only checks the closing price would miss them.</p>
 </section>
 
 <section class="slide">
-  <h2>A stop-loss picks your loss. Cover pays it back.</h2>
+  <h2>A stop-loss just picks where you lose.</h2>
   <div class="grid">
-    <div class="card red"><div class="label">Stop at $51.55 on a 5x long, $20 margin</div><div class="big w">−$16.70</div><p style="margin-top:18px">83% of the margin, locked in.</p></div>
-    <div class="card green"><div class="label">Wick Shield on the same position, one week</div><div class="big">$0.98</div><p style="margin-top:18px">and <span class="s mono">+$20.00</span> back the moment SOL touches $51.04.</p></div>
+    <div class="card red"><div class="label">Stop-loss just above liquidation</div><div class="big w">−$16.70</div><p style="margin-top:18px">gone, the moment the wick hits. That's 83% of your $20.</p></div>
+    <div class="card green"><div class="label">Wick Shield, one week of cover</div><div class="big">$0.98</div><p style="margin-top:18px">and you get <span class="s mono">+$20.00</span> back the moment SOL touches your price.</p></div>
   </div>
-  <div class="foot">Worked example: SOL $61.87, 70% vol, 7-day cover. From analysis/verify_finalists.py.</div>
+  <p style="margin-top:36px">Why not just use less leverage? That ties up more money for the whole trade. Cover costs about a dollar and only matters on the bad day, which suits traders running high leverage into CPI or FOMC weeks.</p>
+  <div class="foot">Example: 5x long, $20 margin, SOL at $61.87, liquidation at $51.04, 70% volatility, fair price from our stress test.</div>
 </section>
 
 <section class="slide">
-  <h2>One-touch cover on <span class="s">PREDICT's pm-AMM</span>.</h2>
-  <ul>
-    <li><b>Each cover is a market:</b> YES pays 1 USDC if SOL touches the strike before expiry.</li>
-    <li><b>Priced by barrier maths:</b> <span class="mono">P = 2·Φ(ln(K/S) / σ√τ)</span>, seeded into pm-AMM at that price.</li>
-    <li><b>Sized to the margin:</b> enough YES that the 99¢ instant refund returns the whole margin.</li>
-    <li><b>You never move the perp:</b> it stays where it is; the cover sits in your wallet.</li>
-  </ul>
+  <h2>How it works, in three steps.</h2>
+  <div class="flow" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+    <div class="node" style="min-height:220px"><b class="s">1. Enter your trade</b><span style="font-size:30px">We work out your liquidation price.</span></div>
+    <div class="node" style="min-height:220px"><b class="s">2. Pay about $1 a week</b><span style="font-size:30px">One signature buys a bit over $20 of cover, so the 99¢ payout still returns all $20.</span></div>
+    <div class="node" style="min-height:220px"><b class="s">3. Get paid on a hit</b><span style="font-size:30px">If SOL touches your price, even for a second, you're paid back right away.</span></div>
+  </div>
+  <p style="margin-top:56px">You don't move your trade or your funds to use it. Wick Shield sits next to your exchange, not inside it.</p>
 </section>
 
 <section class="slide">
-  <h2>Live on devnet: insure, latch, refund.</h2>
-  <div class="grid" style="align-items:center">
+  <h2>It works today, on Solana devnet.</h2>
+  <div style="display:grid; grid-template-columns:minmax(0,12fr) minmax(0,7fr); gap:40px; align-items:start">
     <img class="shot" src="shot-cover.png" alt="Cover panel in the Wick Shield app" />
-    <div><img class="shot" src="shot-latch.png" alt="Pyth price crossing the strike, latched" style="margin-bottom:24px" /><table><tr><td>Cover bought</td><td class="mono"><a href="https://solscan.io/tx/cHUHA4uBRzg2e7WTpRVEi7AUnrK2F4SGB7sHH7ZmyN7wfuEB9NY3dGSNvGvBPyLR8MdPTKSrQtH1YQtdGGZNWoW?cluster=devnet">cHUHA4uBRz…</a></td></tr><tr><td>Cover bought</td><td class="mono"><a href="https://solscan.io/tx/5mYhNMNEmBjDjTW7YA3BEZpcgRSLrrDnAr3aj1Kyjj49BWFPggCgFLRDWtHcoWbKawqRL6mdHqVLWiQEnDe8efg6?cluster=devnet">5mYhNMNEmB…</a></td></tr><tr><td>Touch latched</td><td class="mono"><a href="https://solscan.io/tx/4skTNrvXbmDj34tsrat2y1YaAmA6iBijXFArE8Tj7yTFkFveNJvaMzFVVaFkrxTyaZJh8NHrvrMknKpW1XSwzsCL?cluster=devnet">4skTNrvXbm…</a></td></tr><tr><td>Refund paid</td><td class="mono"><a href="https://solscan.io/tx/2k8smPLwBWApJQLvFWpqEBobeAqE4TN3svBGxc7xGTYZs7ZhB6r2w49gbkx5PhjwPEWFnwPCrjVskvRhhTXuYNff?cluster=devnet">2k8smPLwBW…</a></td></tr></table></div>
+    <img class="shot" src="shot-latch.png" alt="Pyth price crossing the cover price, hit recorded" />
   </div>
+  <div class="flow" style="grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:36px">
+    <div class="node" style="min-height:0"><span style="font-size:28px; color:var(--ink)">Cover bought</span><br /><a class="mono" style="font-size:24px; color:var(--ink2)" href="https://explorer.solana.com/tx/cHUHA4uBRzg2e7WTpRVEi7AUnrK2F4SGB7sHH7ZmyN7wfuEB9NY3dGSNvGvBPyLR8MdPTKSrQtH1YQtdGGZNWoW?cluster=devnet">cHUHA4uBRz…</a></div>
+    <div class="node" style="min-height:0"><span style="font-size:28px; color:var(--ink)">Price hit, recorded on-chain</span><br /><a class="mono" style="font-size:24px; color:var(--ink2)" href="https://explorer.solana.com/tx/4skTNrvXbmDj34tsrat2y1YaAmA6iBijXFArE8Tj7yTFkFveNJvaMzFVVaFkrxTyaZJh8NHrvrMknKpW1XSwzsCL?cluster=devnet">4skTNrvXbm…</a></div>
+    <div class="node" style="min-height:0"><span style="font-size:28px; color:var(--shield)">$20.32 paid back</span><br /><a class="mono" style="font-size:24px; color:var(--ink2)" href="https://explorer.solana.com/tx/2k8smPLwBWApJQLvFWpqEBobeAqE4TN3svBGxc7xGTYZs7ZhB6r2w49gbkx5PhjwPEWFnwPCrjVskvRhhTXuYNff?cluster=devnet">2k8smPLwBW…</a></div>
+  </div>
+  <div class="foot">One unedited session. Try it yourself: psraghothamrao8.github.io/wick-shield</div>
 </section>
 
 <section class="slide">
-  <h2>No one resolves these by hand.</h2>
+  <h2>No one decides who gets paid.</h2>
   <div class="flow">
-    <div class="node"><b class="y">Pyth PriceUpdateV2</b><span>SOL/USD, on-chain</span></div>
-    <div class="node"><b>record_touch</b><span>anyone can call it</span></div>
-    <div class="node"><b class="s">Wick Shield program</b><span>a PDA owns every market</span></div>
-    <div class="node"><b>PREDICT pm-AMM</b><span>one-touch YES / NO</span></div>
-    <div class="node"><b class="s">Vault at 99¢</b><span>refund before expiry</span></div>
+    <div class="node"><b class="y">Pyth shows the hit</b><span>the price feed most of Solana already uses</span></div>
+    <div class="node"><b>Anyone reports it</b><span>no special access needed</span></div>
+    <div class="node"><b class="s">Our program verifies it</b><span>it owns every market, so no person decides</span></div>
+    <div class="node"><b class="s">The vault pays you now</b><span>99¢ for each $1 of cover</span></div>
+    <div class="node"><b>PREDICT settles</b><span>the vault collects $1 when the market ends</span></div>
   </div>
   <ul style="margin-top:56px">
-    <li>A touch counts only if the update is <b>fully verified</b>, <b>inside the window</b>, and has <b>confidence within 0.5%</b>.</li>
-    <li>NO needs a Pyth update published <b>after</b> expiry, so the last second can't be front-run.</li>
+    <li>A hit only counts if Pyth's price is <b>verified</b>, <b>fresh</b> (inside your cover window) and <b>precise</b> to within 0.5%, so a stale or bad price can't trigger a payout.</li>
+    <li>"No hit" needs a price from <b>after</b> the cover ends, so nobody can game the last second.</li>
   </ul>
 </section>
 
 <section class="slide">
-  <h2>What broke on devnet, and what we did.</h2>
+  <h2>Why PREDICT's pm-AMM.</h2>
+  <ul>
+    <li><b>A few standard levels each week,</b> for example 5%, 10% and 15% below the price. Each one is a yes/no market: "Will SOL touch $51 before Friday?" An order book would sit empty. An AMM always has a price.</li>
+    <li><b>Built for markets that end on a date:</b> a regular AMM gets drained near the deadline, when yes/no shares snap to $0 or $1. pm-AMM scales its liquidity down as the deadline nears, so that wipeout becomes a small, predictable cost.</li>
+    <li><b>Creator fees:</b> the market creator earns half of the 2% trading fee, and our program creates every cover.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>What we learned testing on devnet.</h2>
   <table>
-    <tr><td>pm-AMM solvency guard</td><td>On custom-seed markets the first buy fails by a unit of rounding: the seed leaves the vault exactly equal to its obligation. A little over-collateral fixes it. Reported to PREDICT.</td></tr>
-    <tr><td>The pool lags the latch</td><td>After a touch, the pool still quotes YES cheaply until someone trades it up. The vault is safe (99¢ in, $1 out); the LP isn't. Mainnet: trade the pool to par inside record_touch.</td></tr>
-    <tr><td>Devnet wants SBPF v3</td><td>New deployments of v0 and v2 programs are rejected; we build v3 with platform-tools 1.58 and deploy with Agave 4.4.</td></tr>
-    <tr><td>Pyth Hermes needs a key</td><td>The public HTTP endpoint returns 401, so settlement reads the on-chain push feed instead.</td></tr>
+    <tr><td>A rounding edge in pm-AMM</td><td>The first purchase on a new market can fail pm-AMM's safety check by one unit of rounding. A tiny top-up fixes it. We're reporting it to PREDICT.</td></tr>
+    <tr><td>The pool's price lags a hit</td><td>Right after a hit, the pool still sells YES cheaply until someone trades. Our vault is safe; the pool isn't. On mainnet, recording a hit will also fix the pool's price in the same step.</td></tr>
   </table>
 </section>
 
 <section class="slide">
   <h2>How it makes money.</h2>
   <ul>
-    <li><b>Market-creator fee:</b> pm-AMM pays the creator half of its 2% swap fee. Every cover is created by the protocol.</li>
-    <li><b>Instant-settlement spread:</b> the vault buys latched YES at 99¢ and redeems at $1.</li>
-    <li><b>Underwriting:</b> the protocol vault holds the NO side and earns the premium when no wick hits.</li>
+    <li><b>Fees:</b> a share of the trading fee on every cover sold.</li>
+    <li><b>Instant payouts:</b> the vault pays 99¢ now and collects $1 when the market ends.</li>
+    <li><b>Cover that isn't used:</b> when no wick hits, the vault keeps what people paid for cover.</li>
   </ul>
-  <p style="margin-top:36px">The catch: pm-AMM liquidity providers keep about <span class="mono w">0.49×</span> of their seed over a week in our simulation (300 paths), which matches PREDICT's own docs. So the NO side is protocol capital, funded by the fees above, not a yield product for outsiders.</p>
+  <p style="margin-top:36px">The catch: keeping a market liquid has a cost. In our simulation a pool keeps about <span class="mono w">half</span> its starting funds over a week, which matches PREDICT's own docs. Fees, the 1¢ payout spread and a price a little above fair value pay for it, like any insurer, and a few standard levels keep each pool busy.</p>
 </section>
 
 <section class="slide">
-  <h2>From devnet to mainnet.</h2>
+  <h2>Next: from test network to real money.</h2>
   <ul>
-    <li><b>Permissionless market creation</b> for any strike, any expiry up to 30 days. Today an admin key creates them.</li><li><b>Trade the pool to par on a touch</b>, and accept signed historical Pyth updates so no wick is missed.</li>
-    <li><b>Read positions from Phoenix</b> through its Rise SDK, so cover is one click from the position. Today you type it in.</li>
-    <li><b>More assets:</b> BTC and ETH perps, then anything with a Pyth push feed.</li>
-    <li><b>Audit</b>, then a small mainnet vault.</li>
+    <li><b>One click from your position:</b> read your trade straight from your exchange, starting with Phoenix. Today you type it in.</li>
+    <li><b>Open to all:</b> let anyone list cover at the standard levels, up to 30 days out. Today we open the markets.</li>
+    <li><b>Catch every wick:</b> check past Pyth prices too, so a spike between two updates can't slip through.</li>
+    <li><b>More coins:</b> BTC and ETH next, then anything Pyth prices.</li>
+    <li><b>Security audit</b>, then a small real-money launch.</li>
   </ul>
   <div class="foot">github.com/psraghothamrao8/wick-shield</div>
 </section>

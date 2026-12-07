@@ -31,7 +31,7 @@
       "src": "demo/demo.mp4",
       "from": 11.6,
       "dur": 3.4,
-      "chip": "liquidation $49.68, 5x long",
+      "chip": "5x long, liquidation at $49.68",
       "shots": [
         {
           "at": 0,
@@ -85,7 +85,7 @@
       "src": "demo/demo.mp4",
       "from": 22.6,
       "dur": 3.6,
-      "chip": "demo strike: 1 bp under spot",
+      "chip": "demo: trigger set just under the price",
       "shots": [
         {
           "at": 0,
@@ -120,7 +120,7 @@
       "from": 58.8,
       "dur": 7.2,
       "skip": "+25 s later",
-      "chip": "touch latched on-chain",
+      "chip": "price hit, locked on-chain",
       "shots": [
         {
           "at": 0,
@@ -140,7 +140,7 @@
       "src": "demo/demo.mp4",
       "from": 68.6,
       "dur": 5.2,
-      "chip": "vault buys YES at 99¢",
+      "chip": "paid now: 99¢ per $1 of cover",
       "shots": [
         {
           "at": 0,
@@ -160,7 +160,7 @@
       "src": "demo/explorer.mp4",
       "from": 63.6,
       "dur": 4.6,
-      "chip": "record_touch, finalized",
+      "chip": "the hit, recorded on Solana",
       "shots": [
         {
           "at": 0,
@@ -174,7 +174,7 @@
       "src": "demo/explorer.mp4",
       "from": 136.7,
       "dur": 4.4,
-      "chip": "instant_refund, finalized",
+      "chip": "the refund, paid on Solana",
       "shots": [
         {
           "at": 0,

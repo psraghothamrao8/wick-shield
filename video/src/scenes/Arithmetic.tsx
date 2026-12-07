@@ -33,7 +33,7 @@ export const Arithmetic: React.FC = () => {
         display: "flex", gap: 18, fontFamily: mono, fontSize: 40, color: C.ink,
         opacity: interpolate(frame, [0, 10], [0, 1], clamp), translate: interpolate(frame, [0, 11], ["0px -20px", "0px 0px"], { ...clamp, easing: snap }),
       }}>
-        {["5x long", "$20 margin", "liq $51.04"].map((t, i) => (
+        {["5x long", "$20 margin", "liquidation $51.04"].map((t, i) => (
           <span key={t} style={{ border: `1px solid ${C.line}`, borderRadius: 999, padding: "10px 24px", color: i === 2 ? C.wick : C.ink, background: C.panel }}>{t}</span>
         ))}
       </div>

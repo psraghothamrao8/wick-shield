@@ -130,7 +130,7 @@ export default function App() {
     if (!hit) return;
     cranking.current = true;
     sendWithBurner([ixRecordTouch(wallet.publicKey, new PublicKey(policy.market))], wallet)
-      .then((sig) => { addReceipt("Touch latched", sig); say("Wick detected on Pyth. Touch latched on-chain."); refreshChain(); })
+      .then((sig) => { addReceipt("Price hit, recorded", sig); say("SOL touched your price. The hit is recorded on-chain, and your refund is ready."); refreshChain(); })
       .catch((e) => { console.warn("record_touch not accepted (someone else latched, or the print moved back):", e?.message ?? e); })
       .finally(() => { cranking.current = false; });
   }, [spot, policy, wallet, balances.sol, refreshChain]);
@@ -212,10 +212,10 @@ export default function App() {
         <section className="hero">
           <div>
             <h1>Keep the perp. <span className="s">Insure</span> the <span className="w">wick</span>.</h1>
-            <p>Cover your liquidation price for the week. If SOL touches it, you're paid back on the spot.</p>
+            <p>Pay about a dollar to cover your liquidation price for a week. If SOL touches it, even for a second, you get your margin back on the spot.</p>
             <div className="actions">
               <a className="btn" href="#position">Cover my position</a>
-              <a className="btn ghost" href="#how">How it settles</a>
+              <a className="btn ghost" href="#how">How it pays out</a>
             </div>
           </div>
           <div className="chart">
@@ -231,8 +231,8 @@ export default function App() {
             <PriceChart points={points} strike={policy?.strike} liq={liq} touched={touched} below={policy?.below ?? long} />
             <div className="legend">
               <span><i style={{ background: "var(--ink-2)" }} />Pyth price</span>
-              {policy && <span><i style={{ background: "var(--wick)" }} />Strike {usd(policy.strike, 3)}</span>}
-              {touched && <span className="ok"><i style={{ background: "var(--shield)" }} />Touch latched</span>}
+              {policy && <span><i style={{ background: "var(--wick)" }} />Cover price {usd(policy.strike, 3)}</span>}
+              {touched && <span className="ok"><i style={{ background: "var(--shield)" }} />Price hit, recorded</span>}
             </div>
           </div>
         </section>
@@ -266,7 +266,7 @@ export default function App() {
               <dl className="kv">
                 <dt>Notional</dt><dd>{usd(notional)}</dd>
                 <dt>Liquidation price</dt><dd className="liq">{liq ? usd(liq, 3) : "…"}</dd>
-                <dt>Distance from spot</dt><dd>{liq && spot ? `${(((liq - spot) / spot) * 100).toFixed(2)}%` : "…"}</dd>
+                <dt>Distance from today's price</dt><dd>{liq && spot ? `${(((liq - spot) / spot) * 100).toFixed(2)}%` : "…"}</dd>
                 <dt>Margin at risk</dt><dd>{usd(marginN)}</dd>
               </dl>
               <p className="note" style={{ marginTop: 18 }}>
@@ -278,7 +278,7 @@ export default function App() {
 
         <section className="section">
           <h2>Cover</h2>
-          <p className="lead">Each cover is a PREDICT pm-AMM market: YES pays 1 USDC if SOL touches the strike before expiry.</p>
+          <p className="lead">Each cover is a yes/no market on PREDICT's pm-AMM: will SOL touch this price before the cover ends? Every YES share pays $1 if it does.</p>
           <div className="grid-2">
             <div className="panel">
               {open.length === 0 && <p className="muted">No open covers on this side right now. New strikes are listed every week.</p>}
@@ -301,9 +301,9 @@ export default function App() {
                   <dl className="kv">
                     <dt>Pays out if SOL touches</dt><dd className="liq">{usd(policy.strike, 3)}</dd>
                     <dt>Instant refund if hit</dt><dd className="ok">{usd(marginN)}</dd>
-                    <dt>Window ends in</dt><dd>{countdown}</dd>
-                    <dt>Market price of YES</dt><dd>{(quote.price * 100).toFixed(2)}¢{quote.price <= 0.0101 ? " (pm-AMM floor)" : ""}</dd>
-                    <dt>Fair touch odds</dt><dd>{(quote.fair * 100).toFixed(2)}%</dd>
+                    <dt>Cover ends in</dt><dd>{countdown}</dd>
+                    <dt>Price per $1 of cover</dt><dd>{(quote.price * 100).toFixed(2)}¢{quote.price <= 0.0101 ? " (the market minimum)" : ""}</dd>
+                    <dt>Chance SOL touches it</dt><dd>{(quote.fair * 100).toFixed(2)}%</dd>
                   </dl>
                   <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", margin: "22px 0 16px" }}>
                     <span className="muted">You pay</span>
@@ -344,12 +344,12 @@ export default function App() {
                   <path d="M20 4 L34 9.5 V19 C34 27 28 32.5 20 35.5 C12 32.5 6 27 6 19 V9.5 Z" fill={touched ? "var(--shield-soft)" : "none"} stroke={touched ? "var(--shield)" : "var(--ink-3)"} strokeWidth="2" />
                   {touched ? <path d="M13 20 L18 25 L27 15" fill="none" stroke="var(--shield)" strokeWidth="2.6" strokeLinecap="round" /> : <path d="M20 11 V28" stroke="var(--wick)" strokeWidth="2.4" strokeLinecap="round" />}
                 </svg>
-                {!policy ? "No cover selected" : touched ? "Touch latched. Refund ready." : covered ? `Armed. Watching ${usd(policy.strike, 3)}.` : "Not covered yet"}
+                {!policy ? "No cover selected" : touched ? "Price hit. Your refund is ready." : covered ? `Armed. Watching ${usd(policy.strike, 3)}.` : "Not covered yet"}
               </div>
               {policy && touched && (
                 <dl className="kv">
-                  <dt>Touch price</dt><dd>{usd(policy.touchPrice, 4)}</dd>
-                  <dt>Pyth publish time</dt><dd>{new Date(policy.touchPublishTime * 1000).toISOString().slice(11, 19)} UTC</dd>
+                  <dt>Price at the hit</dt><dd>{usd(policy.touchPrice, 4)}</dd>
+                  <dt>Pyth price time</dt><dd>{new Date(policy.touchPublishTime * 1000).toISOString().slice(11, 19)} UTC</dd>
                   <dt>Slot</dt><dd>{policy.touchSlot.toLocaleString("en-US")}</dd>
                 </dl>
               )}
@@ -370,13 +370,13 @@ export default function App() {
         </section>
 
         <section id="how" className="section">
-          <h2>How it settles</h2>
+          <h2>How it pays out</h2>
           <div className="grid-2">
             <ol className="muted" style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 10 }}>
-              <li>The Wick Shield program owns every cover market. No person can resolve one by hand.</li>
-              <li>A touch counts only if Pyth's update is fully verified, inside the window, and its confidence is within 0.5%.</li>
-              <li>Once latched, the vault buys your YES at 99¢, so you're paid before the market expires.</li>
-              <li>After expiry the market resolves YES if latched, otherwise NO from the first post-expiry print.</li>
+              <li>Our program owns every cover market, so no person decides who gets paid. Not even us.</li>
+              <li>A hit only counts if Pyth's price is verified, falls inside your cover window, and is precise to within 0.5%. Anyone can report it.</li>
+              <li>Once the hit is recorded, the vault buys your cover at 99¢ per $1, so you're paid right away instead of when the week ends.</li>
+              <li>When the cover ends, the market pays YES if the price was hit, and NO if it wasn't.</li>
             </ol>
             <dl className="kv">
               <dt>Program</dt><dd><a href={accountLink(WICK_ID.toBase58())} target="_blank" rel="noreferrer">{short(WICK_ID.toBase58())}</a></dd>
@@ -394,7 +394,7 @@ export default function App() {
           <a href="https://github.com/psraghothamrao8/wick-shield" target="_blank" rel="noreferrer">Source on GitHub</a>,{" "}
           <a href="./video/" target="_blank" rel="noreferrer">the launch video</a>.
         </span>
-        <span>Your burner key lives in this browser. Don't send it real funds.</span>
+        <span>This test wallet lives only in this browser. Don't send it real money.</span>
       </footer>
 
       {toast && <div className={`toast ${toast.err ? "err" : ""}`} role="status">{toast.text}</div>}

@@ -2,11 +2,11 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { C, clamp, grotesk, mono, snap } from "../theme";
 
 const NODES = [
-  { t: "Pyth PriceUpdateV2", s: "SOL/USD, on-chain", c: C.pyth },
-  { t: "record_touch", s: "anyone can call it", c: C.ink },
-  { t: "Wick Shield program", s: "PDA owns the market", c: C.shield },
-  { t: "PREDICT pm-AMM", s: "one-touch YES / NO", c: C.ink },
-  { t: "Vault buys YES at $0.99", s: "refund before expiry", c: C.shield },
+  { t: "Pyth shows the hit", s: "SOL/USD, on-chain", c: C.pyth },
+  { t: "Anyone reports it", s: "no special access", c: C.ink },
+  { t: "Our program verifies", s: "it owns every market", c: C.shield },
+  { t: "Vault pays you now", s: "99¢ per $1 of cover", c: C.shield },
+  { t: "PREDICT settles", s: "vault collects $1 at the end", c: C.ink },
 ];
 
 const Check: React.FC<{ on: number }> = ({ on }) => (
@@ -20,12 +20,12 @@ const Check: React.FC<{ on: number }> = ({ on }) => (
 export const Settle: React.FC = () => {
   const frame = useCurrentFrame();
   const nodeW = 300, gap = 44, x0 = (1920 - (NODES.length * nodeW + (NODES.length - 1) * gap)) / 2;
-  const checks = ["fully verified update", "inside the cover window", "confidence within 0.5%"];
+  const checks = ["verified by Pyth", "fresh: inside your cover window", "precise to within 0.5%"];
   return (
     <AbsoluteFill style={{ background: C.bg }}>
       <div style={{ position: "absolute", top: 110, left: 0, right: 0, textAlign: "center", fontFamily: grotesk, fontWeight: 600, fontSize: 64, color: C.ink,
         opacity: interpolate(frame, [0, 10], [0, 1], clamp) }}>
-        No one resolves these by hand.
+        No one decides who gets paid.
       </div>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
         {NODES.slice(0, -1).map((_, i) => {
@@ -63,7 +63,7 @@ export const Settle: React.FC = () => {
       </div>
       <div style={{ position: "absolute", top: 560, right: 220, textAlign: "right",
         opacity: interpolate(frame, [360, 372], [0, 1], clamp), translate: interpolate(frame, [360, 371], ["0px 20px", "0px 0px"], { ...clamp, easing: snap }) }}>
-        <div style={{ fontFamily: grotesk, fontSize: 30, color: C.ink2, marginBottom: 12 }}>price of cover, barrier math</div>
+        <div style={{ fontFamily: grotesk, fontSize: 30, color: C.ink2, marginBottom: 12, maxWidth: 700, marginLeft: "auto", lineHeight: 1.3 }}>fair price of cover, from the odds of a touch</div>
         <div style={{ fontFamily: mono, fontSize: 54, color: C.ink }}>P = 2·Φ( ln(K/S) / σ√τ )</div>
         <div style={{ fontFamily: mono, fontSize: 40, color: C.shield, marginTop: 14, opacity: interpolate(frame, [400, 408], [0, 1], clamp) }}>
           4.7% → $0.99 for $20 of cover
