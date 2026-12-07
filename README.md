@@ -23,7 +23,7 @@ If you've traded perps for a while, you've had this happen: you were right about
 
 The usual answer is a stop-loss. But a stop just above your liquidation price doesn't save you; it just picks the price you lose at. On a 5x SOL long with $20 of margin, a stop at $51.55 still locks in about $16.70 of loss.
 
-Wick Shield takes a different route. You keep your perp where it is and insure one level: your liquidation price. At fair value, a week of cover on that position is about a dollar (70% vol, from the stress test below). On devnet, the weekly cover at a $50.38 strike quoted between $0.23 and $0.61 for $20 of refund while we tested, because the pool sits at pm-AMM's 1% price floor and adds its 2% fee.
+Wick Shield takes a different route. You keep your perp where it is and insure one level: your liquidation price. At fair value, a week of cover on that position is about a dollar (70% vol, from the stress test below). On devnet, the weekly cover at a $50.38 strike quoted between $0.23 and $0.61 for $20 of refund while we tested, because the pool sits at pm-AMM's 1% price floor and adds its 2% fee. The quote moves with spot and with how far the strike is.
 
 ## What happens on-chain
 
@@ -48,7 +48,7 @@ Every step below is a real devnet transaction.
 | In the app: a week of cover at a $50.38 strike, $20 back for $0.49 | [`cHUH…NWoW`](https://explorer.solana.com/tx/cHUHA4uBRzg2e7WTpRVEi7AUnrK2F4SGB7sHH7ZmyN7wfuEB9NY3dGSNvGvBPyLR8MdPTKSrQtH1YQtdGGZNWoW?cluster=devnet) |
 | In the app: a demo cover with its strike a hair under spot, so the touch happens on camera (it costs nearly what it pays, as it should) | [`5mYh…efg6`](https://explorer.solana.com/tx/5mYhNMNEmBjDjTW7YA3BEZpcgRSLrrDnAr3aj1Kyjj49BWFPggCgFLRDWtHcoWbKawqRL6mdHqVLWiQEnDe8efg6?cluster=devnet) |
 | The app sees SOL cross the strike on Pyth and calls `record_touch`; the touch is latched on-chain | [`4skT…zsCL`](https://explorer.solana.com/tx/4skTNrvXbmDj34tsrat2y1YaAmA6iBijXFArE8Tj7yTFkFveNJvaMzFVVaFkrxTyaZJh8NHrvrMknKpW1XSwzsCL?cluster=devnet) |
-| `instant_refund`: latched YES sold to the vault at 99¢, $20.32 back in the wallet | [`2k8s…YNff`](https://explorer.solana.com/tx/2k8smPLwBWApJQLvFWpqEBobeAqE4TN3svBGxc7xGTYZs7ZhB6r2w49gbkx5PhjwPEWFnwPCrjVskvRhhTXuYNff?cluster=devnet) |
+| `instant_refund`: latched YES sold to the vault at 99¢, $20.32 back in the wallet (the app buys a little over $20 of YES, so the 99¢ buyout still covers the whole margin) | [`2k8s…YNff`](https://explorer.solana.com/tx/2k8smPLwBWApJQLvFWpqEBobeAqE4TN3svBGxc7xGTYZs7ZhB6r2w49gbkx5PhjwPEWFnwPCrjVskvRhhTXuYNff?cluster=devnet) |
 
 ## The numbers, and where they come from
 
@@ -56,7 +56,7 @@ Every step below is a real devnet transaction.
 
 - A close-settled binary would miss about 45% of liquidations, because most wicks recover before the close (P(touch) 4.7% vs P(close below) 2.6% for a −17.5% strike over a week at 70% vol). That's why cover latches on the touch.
 - Insuring $20 of 5x margin for a week costs about $0.98 at 70% vol. A liquidation-free leverage ladder built from the same markets costs $4.59.
-- pm-AMM LPs keep roughly half their seed in expectation (0.49× over 300 simulated paths), which matches PREDICT's own docs. So the NO side is seeded by the protocol vault, not pitched as free yield.
+- pm-AMM LPs keep roughly half their seed in expectation (0.49× over 300 simulated paths), which matches PREDICT's own docs. So the NO side is seeded by the protocol vault, not pitched as free yield. Fair value is the floor: a mainnet price would add an underwriting spread on top to cover that decay and pay for the vault.
 
 ## Things I'd flag before you trust it
 
