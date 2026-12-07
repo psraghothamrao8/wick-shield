@@ -1,0 +1,24 @@
+// Smoke test of the production build with a brand-new browser wallet: setup -> buy weekly cover.
+import { chromium } from "playwright";
+const url = process.argv[2] ?? "http://127.0.0.1:4173/";
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.log("console:", m.text().slice(0, 200)); });
+await p.goto(url);
+await p.waitForTimeout(6000);
+const t0 = Date.now();
+const setup = p.getByRole("button", { name: /Get 100 test USDC/ });
+await setup.waitFor({ timeout: 30000 });
+await setup.click();
+await p.getByText(/Wallet ready|test USDC added|gas key|failed/i).first().waitFor({ timeout: 60000 });
+console.log("setup toast:", await p.locator("[role=status], .toast").first().innerText().catch(() => "?"), ((Date.now() - t0) / 1000).toFixed(1) + "s");
+await p.waitForTimeout(4000);
+const insure = p.getByRole("button", { name: /^Insure for/ });
+await insure.waitFor({ timeout: 30000 });
+console.log("insure label:", await insure.innerText());
+await p.waitForFunction(() => { const b = [...document.querySelectorAll("button")].find((x) => /^Insure for/.test(x.textContent)); return b && !b.disabled; }, null, { timeout: 30000 });
+await insure.click();
+await p.getByText(/Covered\.|failed|error/i).first().waitFor({ timeout: 60000 });
+console.log("insure toast:", await p.locator("[role=status], .toast").first().innerText().catch(() => "?"));
+await p.screenshot({ path: "out/smoke.png" });
+await b.close();

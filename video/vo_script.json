@@ -1,0 +1,38 @@
+{
+  "style": "Speak like a sharp, slightly tired quant founder demoing a terminal tool to another trader: low register, dry cadence, crisp consonants, unhurried, zero hype and zero sales inflection, a slight downward pitch on dollar figures, and clean short silences at periods.",
+  "lines": [
+    {
+      "id": "s1",
+      "text": "You called the direction right. A four-second wick still wiped out your margin."
+    },
+    {
+      "id": "s2",
+      "text": "Five-x long, twenty dollars of margin. A stop just above liquidation still locks in a sixteen-seventy loss. Wick Shield insures the liquidation price itself. A week of cover costs about a dollar, and pays your twenty back the moment it's hit."
+    },
+    {
+      "id": "s3a",
+      "text": "Here it is, running on Solana devnet. Enter the position you already hold. Pick the cover at your liquidation price, and sign once. That buys one-touch YES shares on Predict's P M A M M."
+    },
+    {
+      "id": "s3b",
+      "text": "Now we watch Pith's on-chain feed. For this take, the strike sits just under spot, so a real tick hits it on camera. Price crosses. Record-touch latches YES, on-chain."
+    },
+    {
+      "id": "s3c",
+      "text": "P M A M M markets only settle after expiry, so our vault buys the latched YES at ninety-nine cents, right now. Your twenty dollars lands seconds after the wick."
+    },
+    {
+      "id": "s4",
+      "text": "No one resolves these markets by hand. A program address owns every one of them. A touch only counts if Pith's update is fully verified, inside the window, and tight on confidence. The price comes from barrier math, on Predict's P M A M M."
+    },
+    {
+      "id": "s5",
+      "text": "Your perp never leaves Phoenix. It's built for the weeks that wick: FOMC, CPI, thin Sunday books."
+    },
+    {
+      "id": "s6",
+      "text": "Wick Shield. Keep the perp. Insure the wick."
+    }
+  ],
+  "cue": "Say at a brisk, natural, conversational pace, in a low, dry voice, like a sharp quant founder talking to another trader, with no hype"
+}

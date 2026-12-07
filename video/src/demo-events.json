@@ -1,0 +1,105 @@
+[
+  {
+    "name": "loaded",
+    "t": 3.196
+  },
+  {
+    "name": "hero",
+    "t": 9.488
+  },
+  {
+    "name": "position",
+    "t": 11.042
+  },
+  {
+    "name": "covers",
+    "t": 15.963
+  },
+  {
+    "name": "weekly-quote",
+    "t": 18.295,
+    "text": "$0.49"
+  },
+  {
+    "name": "insure-weekly-click",
+    "t": 18.371
+  },
+  {
+    "name": "insure-weekly-done",
+    "t": 19.422,
+    "text": "Covered. $20.00 pays out if SOL touches $50.38."
+  },
+  {
+    "name": "demo-quote",
+    "t": 24.314,
+    "text": "$20.50"
+  },
+  {
+    "name": "insure-demo-click",
+    "t": 24.359
+  },
+  {
+    "name": "insure-demo-done",
+    "t": 25.411
+  },
+  {
+    "name": "watching",
+    "t": 29.182
+  },
+  {
+    "name": "latched",
+    "t": 62.82
+  },
+  {
+    "name": "status",
+    "t": 70.273
+  },
+  {
+    "name": "refund-click",
+    "t": 70.33
+  },
+  {
+    "name": "refund-done",
+    "t": 71.197,
+    "text": "Refund paid: $20.32 back in your wallet."
+  },
+  {
+    "name": "receipts",
+    "t": 75.227,
+    "receipts": [
+      {
+        "label": "Refund paid",
+        "href": "https://solscan.io/tx/2k8smPLwBWApJQLvFWpqEBobeAqE4TN3svBGxc7xGTYZs7ZhB6r2w49gbkx5PhjwPEWFnwPCrjVskvRhhTXuYNff?cluster=devnet"
+      },
+      {
+        "label": "Touch latched",
+        "href": "https://solscan.io/tx/4skTNrvXbmDj34tsrat2y1YaAmA6iBijXFArE8Tj7yTFkFveNJvaMzFVVaFkrxTyaZJh8NHrvrMknKpW1XSwzsCL?cluster=devnet"
+      },
+      {
+        "label": "Cover bought",
+        "href": "https://solscan.io/tx/5mYhNMNEmBjDjTW7YA3BEZpcgRSLrrDnAr3aj1Kyjj49BWFPggCgFLRDWtHcoWbKawqRL6mdHqVLWiQEnDe8efg6?cluster=devnet"
+      },
+      {
+        "label": "Cover bought",
+        "href": "https://solscan.io/tx/cHUHA4uBRzg2e7WTpRVEi7AUnrK2F4SGB7sHH7ZmyN7wfuEB9NY3dGSNvGvBPyLR8MdPTKSrQtH1YQtdGGZNWoW?cluster=devnet"
+      }
+    ]
+  },
+  {
+    "name": "solscan-touch",
+    "t": 75.733
+  },
+  {
+    "name": "solscan-refund",
+    "t": 84.948
+  },
+  {
+    "name": "end",
+    "t": 92.963
+  },
+  {
+    "name": "saved",
+    "t": 94.425,
+    "file": "C:\\Users\\Admin\\Documents\\contest_v4\\wick-shield\\recorder\\out\\demo-1796662580773.webm"
+  }
+]

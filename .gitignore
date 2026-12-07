@@ -1,0 +1,17 @@
+# secrets and local state: never commit
+keys/
+.env
+.env.*
+*.bs58
+
+# build output and dependencies
+target/
+node_modules/
+dist/
+.anchor/
+video/out/
+recorder/out/
+video/public/vo/*.slow.wav
+video/public/vo/*.raw.wav
+*.log
+__pycache__/

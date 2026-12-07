@@ -1,0 +1,33 @@
+/* Wick Shield design tokens: terminal-noir. Every colour and face is named here once. */
+:root {
+  --bg: #090b0f;
+  --panel: #12161f;
+  --panel-2: #171c27;
+  --line: #232a38;
+  --ink: #e9edf3;
+  --ink-2: #a7b0c0;
+  --ink-3: #6b7486;
+  --wick: #ff3b5c;
+  --wick-soft: rgba(255, 59, 92, 0.14);
+  --shield: #00e599;
+  --shield-soft: rgba(0, 229, 153, 0.14);
+  --pyth: #f5a623;
+  --on-shield: #04140d;
+
+  --face-head: "Space Grotesk", system-ui, sans-serif;
+  --face-body: "Space Grotesk", system-ui, sans-serif;
+  --face-num: "JetBrains Mono", ui-monospace, monospace;
+
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.625rem;
+  --step-3: 2.25rem;
+  --step-4: clamp(2.5rem, 4.4vw, 4rem);
+
+  --r-1: 8px;
+  --r-2: 14px;
+  --gap: 24px;
+  --max: 1180px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
