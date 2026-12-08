@@ -10,7 +10,7 @@ You don't move your trade or your funds to use it.
 
 **Try it in 30 seconds, no wallet needed**
 - Live app on Solana devnet: https://psraghothamrao8.github.io/wick-shield/ (one click sets up a test wallet with test USDC)
-- 97-second video: https://psraghothamrao8.github.io/wick-shield/video/
+- 95-second video: https://psraghothamrao8.github.io/wick-shield/video/
 - Code: https://github.com/psraghothamrao8/wick-shield
 - Slides: https://psraghothamrao8.github.io/wick-shield/deck/
 

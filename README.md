@@ -8,7 +8,7 @@ That dip is called a wick. **Wick Shield is insurance for it.** Pay about a doll
 
 **Try it in 30 seconds, no wallet needed:** [the live app on Solana devnet](https://psraghothamrao8.github.io/wick-shield/). One click sets up a test wallet with test USDC.
 
-- [Watch the 97-second video](https://psraghothamrao8.github.io/wick-shield/video/)
+- [Watch the 95-second video](https://psraghothamrao8.github.io/wick-shield/video/)
 - [Flip through the slides](https://psraghothamrao8.github.io/wick-shield/deck/) (or the [PDF](deck/wick-shield-deck.pdf))
 - The program on devnet: [`FCrFPcFxRKqMrryVQwu8xyqTsXq5mzis9xEtPEcBhkz2`](https://explorer.solana.com/address/FCrFPcFxRKqMrryVQwu8xyqTsXq5mzis9xEtPEcBhkz2?cluster=devnet)
 

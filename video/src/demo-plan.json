@@ -10,7 +10,7 @@
     },
     {
       "id": "s3c",
-      "at": 27.6
+      "at": 29.4
     }
   ],
   "segments": [
@@ -118,7 +118,7 @@
     {
       "src": "demo/demo.mp4",
       "from": 58.8,
-      "dur": 7.2,
+      "dur": 6.0,
       "skip": "+25 s later",
       "chip": "price hit, locked on-chain",
       "shots": [
@@ -133,6 +133,20 @@
           "x": 1050,
           "y": 520,
           "scale": 1.15
+        }
+      ]
+    },
+    {
+      "src": "demo/explorer.mp4",
+      "from": 63.6,
+      "dur": 3.0,
+      "chip": "the hit, recorded on Solana",
+      "shots": [
+        {
+          "at": 0,
+          "x": 800,
+          "y": 380,
+          "scale": 1.35
         }
       ]
     },
@@ -153,20 +167,6 @@
           "x": 1300,
           "y": 840,
           "scale": 1.6
-        }
-      ]
-    },
-    {
-      "src": "demo/explorer.mp4",
-      "from": 63.6,
-      "dur": 4.6,
-      "chip": "the hit, recorded on Solana",
-      "shots": [
-        {
-          "at": 0,
-          "x": 800,
-          "y": 380,
-          "scale": 1.35
         }
       ]
     },

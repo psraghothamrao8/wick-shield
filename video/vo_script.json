@@ -15,15 +15,15 @@
     },
     {
       "id": "s3b",
-      "text": "Now we watch Pith's on-chain feed. For this take, the strike sits just under spot, so a real tick hits it on camera. Price crosses. Record-touch latches YES, on-chain."
+      "text": "Now we watch Pith's live price. For this demo, we set the trigger just under the live price, so a real move hits it on camera. There. The hit is locked on-chain."
     },
     {
       "id": "s3c",
-      "text": "P M A M M markets only settle after expiry, so our vault buys the latched YES at ninety-nine cents, right now. Your twenty dollars lands seconds after the wick."
+      "text": "You don't wait for the week to end. Our vault buys your cover at ninety-nine cents on the dollar, right now. Your twenty dollars lands seconds after the wick."
     },
     {
       "id": "s4",
-      "text": "No one resolves these markets by hand. A program address owns every one of them. A touch only counts if Pith's update is fully verified, inside the window, and tight on confidence. The price comes from barrier math, on Predict's P M A M M."
+      "text": "No one decides who gets paid, not even us. Our program owns every market. A hit only counts if Pith's price is verified, fresh, and precise, so a bad price can't trigger a payout. And every cover is a real market on Predict's P M A M M."
     },
     {
       "id": "s5",
